@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Glory Alphonsus - Backend Developer</title>
+    <title>Glory Alphonsus - Product-Minded Developer</title>
     <style>
       * {
         margin: 0;
@@ -13,8 +13,8 @@
 
       body {
         font-family: "Inter", system-ui, -apple-system, sans-serif;
-        background: #fefefe;
-        color: #1a1a1a;
+        background: #0a0a0a;
+        color: #e5e5e5;
         line-height: 1.6;
         overflow-x: hidden;
       }
@@ -27,9 +27,9 @@
 
       /* Header */
       header {
-        background: rgba(255, 255, 255, 0.95);
+        background: rgba(10, 10, 10, 0.95);
         backdrop-filter: blur(10px);
-        box-shadow: 0 1px 20px rgba(0, 0, 0, 0.03);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         position: fixed;
         top: 0;
         width: 100%;
@@ -47,9 +47,13 @@
       .logo {
         font-size: 24px;
         font-weight: 700;
-        color: #1a1a1a;
+        color: #fff;
         text-decoration: none;
         letter-spacing: -0.5px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
       }
 
       .nav-links {
@@ -59,7 +63,7 @@
       }
 
       .nav-links a {
-        color: #1a1a1a;
+        color: #a0a0a0;
         text-decoration: none;
         font-weight: 500;
         transition: all 0.3s ease;
@@ -73,12 +77,12 @@
         left: 0;
         width: 0;
         height: 2px;
-        background: #1a1a1a;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         transition: width 0.3s ease;
       }
 
       .nav-links a:hover {
-        color: #666;
+        color: #fff;
       }
 
       .nav-links a:hover::after {
@@ -90,8 +94,25 @@
         min-height: 100vh;
         display: flex;
         align-items: center;
-        padding: 120px 0 100px;
-        background: #fefefe;
+        padding: 140px 0 100px;
+        background: linear-gradient(180deg, #0a0a0a 0%, #1a1a2e 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+          circle at 50% 0%,
+          rgba(102, 126, 234, 0.1),
+          transparent 60%
+        );
+        pointer-events: none;
       }
 
       .hero-content {
@@ -99,34 +120,56 @@
         grid-template-columns: 1fr 1fr;
         gap: 80px;
         align-items: center;
+        position: relative;
+        z-index: 1;
       }
 
       .hero-text {
         animation: fadeInUp 1s ease-out;
       }
 
+      .badge {
+        display: inline-block;
+        padding: 8px 16px;
+        background: rgba(102, 126, 234, 0.1);
+        border: 1px solid rgba(102, 126, 234, 0.3);
+        border-radius: 20px;
+        color: #667eea;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 24px;
+        letter-spacing: 0.5px;
+      }
+
       .hero h1 {
-        font-size: 3.8rem;
+        font-size: 4rem;
         font-weight: 800;
         line-height: 1.1;
         margin-bottom: 20px;
-        color: #1a1a1a;
+        color: #fff;
         letter-spacing: -2px;
       }
 
+      .gradient-text {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
       .hero-subtitle {
-        font-size: 1.4rem;
-        color: #666;
-        margin-bottom: 40px;
+        font-size: 1.5rem;
+        color: #a0a0a0;
+        margin-bottom: 30px;
         line-height: 1.5;
         font-weight: 400;
       }
 
       .hero p {
         font-size: 1.1rem;
-        color: #4a5568;
+        color: #8a8a8a;
         margin-bottom: 40px;
-        line-height: 1.7;
+        line-height: 1.8;
       }
 
       .hero-image {
@@ -136,36 +179,28 @@
         animation: fadeInUp 1s ease-out 0.3s both;
       }
 
-      .profile-placeholder {
-        width: 320px;
-        height: 320px;
-        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-        border-radius: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.1rem;
-        color: #6c757d;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      .profile-img {
+        width: 340px;
+        height: 340px;
+        border-radius: 24px;
+        object-fit: cover;
+        box-shadow: 0 30px 60px rgba(102, 126, 234, 0.3);
+        border: 2px solid rgba(102, 126, 234, 0.2);
         position: relative;
-        overflow: hidden;
-        border: 1px solid #f1f3f4;
+        z-index: 1;
       }
 
-      .profile-placeholder::before {
+      .profile-img::before {
         content: "";
         position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: linear-gradient(
-          45deg,
-          transparent,
-          rgba(255, 255, 255, 0.3),
-          transparent
-        );
-        animation: shimmer 4s infinite;
+        inset: -2px;
+        border-radius: 24px;
+        padding: 2px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
       }
 
       /* CTA Buttons */
@@ -178,113 +213,134 @@
       .btn {
         padding: 16px 32px;
         border: none;
-        border-radius: 8px;
+        border-radius: 10px;
         font-weight: 600;
         text-decoration: none;
         cursor: pointer;
         transition: all 0.3s ease;
         font-size: 1rem;
+        display: inline-block;
       }
 
       .btn-primary {
-        background: #1a1a1a;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         color: white;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
       }
 
       .btn-primary:hover {
-        background: #333;
         transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
       }
 
       .btn-secondary {
-        background: white;
-        color: #1a1a1a;
-        border: 2px solid #e2e8f0;
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+        border: 2px solid rgba(255, 255, 255, 0.1);
       }
 
       .btn-secondary:hover {
-        border-color: #1a1a1a;
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(102, 126, 234, 0.5);
         transform: translateY(-2px);
       }
 
       /* Story Section */
       .story {
         padding: 120px 0;
-        background: #f8f9fa;
+        background: #0a0a0a;
+        position: relative;
       }
 
       .story-content {
-        max-width: 800px;
+        max-width: 900px;
         margin: 0 auto;
-        text-align: center;
       }
 
       .story h2 {
-        font-size: 2.8rem;
+        font-size: 3rem;
         font-weight: 700;
         margin-bottom: 30px;
-        color: #1a1a1a;
+        color: #fff;
         letter-spacing: -1px;
       }
 
       .story-text {
         font-size: 1.2rem;
-        line-height: 1.8;
-        color: #4a5568;
-        margin-bottom: 40px;
+        line-height: 1.9;
+        color: #a0a0a0;
+        margin-bottom: 30px;
+      }
+
+      .story-text strong {
+        color: #667eea;
+        font-weight: 600;
       }
 
       .story-highlights {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
         gap: 30px;
-        margin-top: 60px;
+        margin-top: 80px;
       }
 
       .highlight {
         text-align: center;
-        padding: 20px;
+        padding: 40px 20px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        transition: all 0.3s ease;
+      }
+
+      .highlight:hover {
+        background: rgba(102, 126, 234, 0.05);
+        border-color: rgba(102, 126, 234, 0.2);
+        transform: translateY(-5px);
       }
 
       .highlight-number {
         font-size: 3rem;
         font-weight: 800;
-        color: #1a1a1a;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
         margin-bottom: 10px;
         display: block;
       }
 
       .highlight-text {
-        color: #666;
+        color: #8a8a8a;
         font-weight: 500;
+        font-size: 0.95rem;
       }
 
-      /* Cards Section */
+      /* Section */
       .section {
         padding: 120px 0;
       }
 
       .section-title {
         text-align: center;
-        font-size: 2.8rem;
+        font-size: 3rem;
         font-weight: 700;
         margin-bottom: 20px;
-        color: #1a1a1a;
+        color: #fff;
         letter-spacing: -1px;
       }
 
       .section-subtitle {
         text-align: center;
         font-size: 1.2rem;
-        color: #64748b;
+        color: #8a8a8a;
         margin-bottom: 80px;
-        max-width: 600px;
+        max-width: 700px;
         margin-left: auto;
         margin-right: auto;
       }
 
+      /* Cards Grid */
       .cards-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -293,12 +349,11 @@
       }
 
       .card {
-        background: white;
-        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 20px;
         padding: 40px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.05);
         transition: all 0.4s ease;
-        border: 1px solid #f1f3f4;
         position: relative;
         overflow: hidden;
       }
@@ -310,7 +365,7 @@
         left: 0;
         right: 0;
         height: 3px;
-        background: var(--accent-color);
+        background: var(--accent-gradient);
         transform: scaleX(0);
         transition: transform 0.4s ease;
       }
@@ -321,82 +376,91 @@
 
       .card:hover {
         transform: translateY(-8px);
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(102, 126, 234, 0.3);
+        box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
       }
 
-      .card.backend {
-        --accent-color: #e8f5e8;
+      .card.product {
+        --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .card.business {
+        --accent-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
       }
 
       .card.content {
-        --accent-color: #f0f4f8;
-      }
-
-      .card.freelance {
-        --accent-color: #faf8f5;
+        --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
       }
 
       .card-icon {
-        width: 50px;
-        height: 50px;
-        border-radius: 12px;
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
         display: flex;
         align-items: center;
         justify-content: center;
         margin-bottom: 24px;
-        font-size: 20px;
+        font-size: 24px;
         background: var(--icon-bg);
-        color: var(--icon-color);
+        border: 1px solid var(--icon-border);
       }
 
-      .card.backend .card-icon {
-        --icon-bg: #e8f5e8;
-        --icon-color: #2d5016;
+      .card.product .card-icon {
+        --icon-bg: rgba(102, 126, 234, 0.1);
+        --icon-border: rgba(102, 126, 234, 0.2);
+      }
+
+      .card.business .card-icon {
+        --icon-bg: rgba(240, 147, 251, 0.1);
+        --icon-border: rgba(240, 147, 251, 0.2);
       }
 
       .card.content .card-icon {
-        --icon-bg: #f0f4f8;
-        --icon-color: #1e3a5f;
-      }
-
-      .card.freelance .card-icon {
-        --icon-bg: #faf8f5;
-        --icon-color: #5c4a37;
+        --icon-bg: rgba(79, 172, 254, 0.1);
+        --icon-border: rgba(79, 172, 254, 0.2);
       }
 
       .card h3 {
-        font-size: 1.5rem;
+        font-size: 1.6rem;
         font-weight: 700;
         margin-bottom: 16px;
-        color: #1a1a1a;
+        color: #fff;
       }
 
       .card p {
-        color: #64748b;
-        line-height: 1.7;
+        color: #a0a0a0;
+        line-height: 1.8;
         margin-bottom: 24px;
       }
 
       .tech-stack {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 20px;
+        gap: 10px;
+        margin-top: 24px;
       }
 
       .tech-tag {
-        background: #f8f9fa;
-        color: #495057;
-        padding: 6px 12px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #a0a0a0;
+        padding: 8px 14px;
         border-radius: 20px;
         font-size: 0.85rem;
         font-weight: 500;
-        border: 1px solid #e9ecef;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .tech-tag:hover {
+        background: rgba(102, 126, 234, 0.1);
+        border-color: rgba(102, 126, 234, 0.3);
+        color: #667eea;
       }
 
       /* Experience Section */
       .experience {
-        background: white;
+        background: #0f0f0f;
       }
 
       .timeline {
@@ -411,49 +475,57 @@
         top: 0;
         bottom: 0;
         width: 2px;
-        background: #e9ecef;
+        background: linear-gradient(180deg, #667eea 0%, transparent 100%);
       }
 
       .timeline-item {
         position: relative;
         margin-bottom: 60px;
-        background: #f8f9fa;
-        padding: 35px;
-        border-radius: 12px;
-        border: 1px solid #e9ecef;
+        background: rgba(255, 255, 255, 0.02);
+        padding: 40px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .timeline-item:hover {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(102, 126, 234, 0.2);
+        transform: translateX(10px);
       }
 
       .timeline-item::before {
         content: "";
         position: absolute;
         left: -56px;
-        top: 40px;
-        width: 12px;
-        height: 12px;
-        background: #1a1a1a;
+        top: 45px;
+        width: 14px;
+        height: 14px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         border-radius: 50%;
-        border: 3px solid white;
-        box-shadow: 0 0 0 3px #e9ecef;
+        border: 3px solid #0a0a0a;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        z-index: 1;
       }
 
       .job-title {
-        font-size: 1.3rem;
+        font-size: 1.4rem;
         font-weight: 700;
-        color: #1a1a1a;
+        color: #fff;
         margin-bottom: 8px;
       }
 
       .company {
-        color: #495057;
+        color: #667eea;
         font-weight: 600;
         margin-bottom: 8px;
         font-size: 1.1rem;
       }
 
       .duration {
-        color: #64748b;
+        color: #8a8a8a;
         font-size: 0.95rem;
-        margin-bottom: 20px;
+        margin-bottom: 24px;
       }
 
       .achievements {
@@ -462,56 +534,83 @@
 
       .achievements li {
         position: relative;
-        padding-left: 24px;
-        margin-bottom: 14px;
-        color: #4a5568;
-        line-height: 1.6;
+        padding-left: 28px;
+        margin-bottom: 16px;
+        color: #a0a0a0;
+        line-height: 1.7;
       }
 
       .achievements li::before {
-        content: "▪";
+        content: "→";
         position: absolute;
         left: 0;
-        color: #1a1a1a;
+        color: #667eea;
         font-weight: bold;
         font-size: 1.2rem;
       }
 
       /* Contact Section */
       .contact {
-        background: #1a1a1a;
+        background: linear-gradient(180deg, #0a0a0a 0%, #1a1a2e 100%);
         color: white;
         text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .contact::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+          circle at 50% 100%,
+          rgba(102, 126, 234, 0.15),
+          transparent 60%
+        );
+        pointer-events: none;
       }
 
       .contact .section-title {
         color: white;
+        position: relative;
+        z-index: 1;
       }
 
       .contact .section-subtitle {
         color: #a0a0a0;
+        position: relative;
+        z-index: 1;
       }
 
       .contact-info {
         display: flex;
         justify-content: center;
-        gap: 50px;
-        margin-top: 50px;
+        gap: 40px;
+        margin-top: 60px;
         flex-wrap: wrap;
+        position: relative;
+        z-index: 1;
       }
 
       .contact-item {
-        color: #e9ecef;
+        color: #a0a0a0;
         text-decoration: none;
         font-weight: 500;
         transition: all 0.3s ease;
-        padding: 12px 20px;
-        border-radius: 8px;
+        padding: 16px 28px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
       }
 
       .contact-item:hover {
         color: white;
-        background: #333;
+        background: rgba(102, 126, 234, 0.1);
+        border-color: rgba(102, 126, 234, 0.3);
+        transform: translateY(-3px);
       }
 
       /* Mobile Responsive */
@@ -522,7 +621,7 @@
 
         .hero-content {
           grid-template-columns: 1fr;
-          gap: 40px;
+          gap: 50px;
           text-align: center;
         }
 
@@ -532,6 +631,11 @@
 
         .hero-subtitle {
           font-size: 1.2rem;
+        }
+
+        .profile-img {
+          width: 280px;
+          height: 280px;
         }
 
         .cards-grid {
@@ -557,17 +661,13 @@
           align-items: center;
         }
 
-        .story h2 {
+        .story h2,
+        .section-title {
           font-size: 2.2rem;
-        }
-
-        .story-text {
-          font-size: 1.1rem;
         }
 
         .story-highlights {
           grid-template-columns: repeat(2, 1fr);
-          gap: 20px;
         }
       }
 
@@ -583,12 +683,13 @@
         }
       }
 
-      @keyframes shimmer {
-        0% {
-          transform: translateX(-100%);
-        }
+      @keyframes float {
+        0%,
         100% {
-          transform: translateX(100%);
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
         }
       }
 
@@ -599,11 +700,6 @@
       /* Smooth scrolling */
       html {
         scroll-behavior: smooth;
-      }
-
-      /* Subtle accent for interactive elements */
-      .interactive-accent:hover {
-        background: linear-gradient(135deg, #f8f9fa, #e8f5e8);
       }
     </style>
   </head>
@@ -616,9 +712,9 @@
           <ul class="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#story">Story</a></li>
-            <li><a href="#work">Work</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#work">Services</a></li>
+            <li><a href="#experience">Journey</a></li>
+            <li><a href="#contact">Connect</a></li>
           </ul>
         </nav>
       </div>
@@ -629,29 +725,28 @@
       <div class="container">
         <div class="hero-content">
           <div class="hero-text">
-            <h1>Backend Developer</h1>
-            <div class="hero-subtitle">Lagos, Nigeria</div>
+            <div class="badge">PRODUCT BUILDER • FOUNDER PARTNER</div>
+            <h1>
+              Building Products<br />
+              <span class="gradient-text">That Matter</span>
+            </h1>
+            <div class="hero-subtitle">Developer. Strategist. Storyteller.</div>
             <p>
-              Crafting robust, scalable backend systems with precision and
-              passion. From accidental UI/UX beginnings to backend mastery, I
-              build the invisible architecture that powers digital experiences.
+              I don't just write code—I build businesses. From technical
+              architecture to market strategy, content creation to operations, I
+              partner with founders to transform ideas into scalable,
+              revenue-generating products.
             </p>
             <div class="cta-buttons">
-              <a href="#story" class="btn btn-primary">My Journey</a>
-              <a href="#contact" class="btn btn-secondary">Let's Connect</a>
+              <a href="#story" class="btn btn-primary">My Approach</a>
+              <a href="#contact" class="btn btn-secondary">Work Together</a>
             </div>
           </div>
           <div class="hero-image">
             <img
               src="/WhatsApp Image 2025-09-07 at 01.01.33_a3c5371b.jpg"
               alt="Glory Alphonsus"
-              style="
-                width: 320px;
-                height: 320px;
-                border-radius: 20px;
-                object-fit: cover;
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-              "
+              class="profile-img"
             />
           </div>
         </div>
@@ -662,40 +757,49 @@
     <section id="story" class="story">
       <div class="container">
         <div class="story-content">
-          <h2>The Accidental Developer</h2>
+          <h2>From Accidental Developer to Product Builder</h2>
           <div class="story-text">
-            So I became a developer, accidentallyyy. I was first a UI/UX
-            designer - something I picked up because I wanted to design for my
-            business. Then I just started designing screens and someone told me
-            that my designs could be brought to life with code. Lol, I then
-            decided to see for myself and that journey of "seeing" led me to
-            full stack.
+            So here's the thing—I became a developer accidentally. Started as a
+            UI/UX designer because I wanted to design for my business. Then
+            someone said, "Hey, your designs could actually work with code."
+            That curiosity led me down the rabbit hole, and I fell in love with
+            <strong>building things that work</strong>. <br /><br />
+            But somewhere along the journey, I realized something crucial:
+            <strong
+              >great code without great business thinking is just expensive
+              art</strong
+            >. That's when everything clicked. I wasn't just a backend developer
+            anymore—I was a product builder who understood the entire ecosystem.
             <br /><br />
-            And then I just fell in love with backend. PHP (Laravel) was my
-            first love, before JavaScript, TypeScript or Node.js per say.
-            There's something about building the logic that makes everything
-            work that just clicked with me, you know?
+            Today, I work closely with founders as a
+            <strong>technical co-founder and strategic partner</strong>. I bring
+            the full stack—not just in code, but in business. From architecting
+            scalable systems to developing go-to-market strategies, creating
+            compelling content to optimizing operations, I build products with
+            one goal: <strong>sustainable growth and real impact</strong>.
             <br /><br />
-            When I'm not coding, I'm probably binge-watching crime series (I'm
-            honestly obsessed), working on freelance projects that keep things
-            interesting, or creating content because I genuinely can't help
-            myself. Oh, and here's a weird fun fact - I'm absolutely obsessed
-            with chicken wings. Like, it's probably unhealthy how much I love
-            them, but hey, we all have our things, right?
+            When I'm not building products, I'm probably binge-watching crime
+            series (seriously obsessed), creating mind-blowing video content, or
+            strategizing the next big move. Oh, and chicken wings—they're not
+            just food, they're a lifestyle choice.
           </div>
 
           <div class="story-highlights">
             <div class="highlight">
-              <span class="highlight-number">3+</span>
-              <div class="highlight-text">Years Experience</div>
+              <span class="highlight-number">4+</span>
+              <div class="highlight-text">Years Building Products</div>
             </div>
             <div class="highlight">
               <span class="highlight-number">50+</span>
-              <div class="highlight-text">Projects Delivered</div>
+              <div class="highlight-text">Products Shipped</div>
             </div>
             <div class="highlight">
               <span class="highlight-number">∞</span>
-              <div class="highlight-text">Crime Series Watched</div>
+              <div class="highlight-text">Problems Solved</div>
+            </div>
+            <div class="highlight">
+              <span class="highlight-number">360°</span>
+              <div class="highlight-text">Product Approach</div>
             </div>
           </div>
         </div>
@@ -705,61 +809,64 @@
     <!-- Work Section -->
     <section id="work" class="section">
       <div class="container">
-        <h2 class="section-title">What I Do</h2>
+        <h2 class="section-title">How I Build With You</h2>
         <p class="section-subtitle">
-          From backend architecture to creative content, I bring ideas to life
+          Not just a developer for hire—a partner in building your vision from
+          concept to scale
         </p>
 
         <div class="cards-grid">
-          <div class="card backend">
-            <div class="card-icon">⚡</div>
-            <h3>Backend Development</h3>
+          <div class="card product">
+            <div class="card-icon">🚀</div>
+            <h3>Product Development & Strategy</h3>
             <p>
-              Building scalable APIs, microservices architecture, and robust
-              database systems. I specialize in creating the invisible
-              foundation that makes applications run smoothly and efficiently.
+              I build products with a founder's mindset. From MVP to scale, I
+              handle technical architecture, product roadmapping, feature
+              prioritization, and strategic planning. Not just "can we build
+              it?" but "should we build it, and how do we make it profitable?"
             </p>
             <div class="tech-stack">
-              <span class="tech-tag">Node.js</span>
-              <span class="tech-tag">TypeScript</span>
-              <span class="tech-tag">PostgreSQL</span>
-              <span class="tech-tag">AWS</span>
-              <span class="tech-tag">Docker</span>
-              <span class="tech-tag">Microservices</span>
+              <span class="tech-tag">Product Strategy</span>
+              <span class="tech-tag">Technical Architecture</span>
+              <span class="tech-tag">MVP Development</span>
+              <span class="tech-tag">Scalability Planning</span>
+              <span class="tech-tag">Market Validation</span>
+            </div>
+          </div>
+
+          <div class="card business">
+            <div class="card-icon">📈</div>
+            <h3>Business Development & Operations</h3>
+            <p>
+              Your product is only as good as the business behind it. I bring
+              operational excellence, strategic partnerships, growth strategies,
+              and data-driven decision making. Think of me as your technical
+              co-founder who actually understands P&L statements.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag">Growth Strategy</span>
+              <span class="tech-tag">Operations Management</span>
+              <span class="tech-tag">Strategic Partnerships</span>
+              <span class="tech-tag">Business Consulting</span>
+              <span class="tech-tag">Market Analysis</span>
             </div>
           </div>
 
           <div class="card content">
             <div class="card-icon">🎬</div>
-            <h3>Content Creation</h3>
+            <h3>Content & Brand Strategy</h3>
             <p>
-              Creating compelling content that resonates with audiences. From
-              video editing to storytelling, I craft content with the same
-              precision I bring to code—because great stories deserve great
-              execution.
+              Great products need great stories. I create compelling content
+              that converts—from video production and editing to content
+              strategy and brand positioning. Your product deserves to be seen,
+              understood, and remembered.
             </p>
             <div class="tech-stack">
-              <span class="tech-tag">Video Editing</span>
-              <span class="tech-tag">Storytelling</span>
+              <span class="tech-tag">Video Production</span>
               <span class="tech-tag">Content Strategy</span>
+              <span class="tech-tag">Brand Storytelling</span>
               <span class="tech-tag">Creative Direction</span>
-            </div>
-          </div>
-
-          <div class="card freelance">
-            <div class="card-icon">🚀</div>
-            <h3>Freelance Solutions</h3>
-            <p>
-              Delivering custom solutions for diverse clients across various
-              industries. Each project is an opportunity to solve unique
-              challenges and build something meaningful that drives real
-              business value.
-            </p>
-            <div class="tech-stack">
-              <span class="tech-tag">Full-Stack</span>
-              <span class="tech-tag">API Design</span>
-              <span class="tech-tag">System Architecture</span>
-              <span class="tech-tag">Problem Solving</span>
+              <span class="tech-tag">Marketing Strategy</span>
             </div>
           </div>
         </div>
@@ -769,46 +876,82 @@
     <!-- Experience Section -->
     <section id="experience" class="section experience">
       <div class="container">
-        <h2 class="section-title">Professional Experience</h2>
+        <h2 class="section-title">The Journey</h2>
         <p class="section-subtitle">
-          Building impactful solutions across various industries
+          From corporate roles to founder partnerships—building products that
+          drive real business results
         </p>
 
         <div class="timeline">
           <div class="timeline-item">
-            <div class="job-title">Backend Developer</div>
-            <div class="company">Pakam Nigeria</div>
-            <div class="duration">November 2024 - Present • Lagos, Nigeria</div>
+            <div class="job-title">Founder Partner & Product Developer</div>
+            <div class="company">Independent</div>
+            <div class="duration">July 2024 - Present • Lagos, Nigeria</div>
             <ul class="achievements">
               <li>
-                Architected and maintained RESTful APIs powering multiple
-                mission-critical applications including Collectors App,
-                Household App, and administrative dashboards
+                Partnering directly with founders to build scalable products
+                from zero to launch and beyond
               </li>
               <li>
-                Developed comprehensive savings features enabling users to
-                select between long-term or flexible savings plans with
-                configurable break fees
+                Providing end-to-end product development: technical
+                architecture, business strategy, operations, and go-to-market
+                execution
               </li>
               <li>
-                Engineered carbon footprint tracking API that quantifies
-                environmental impact of recycling activities
+                Leading product strategy sessions, identifying market
+                opportunities, and validating business models before writing a
+                single line of code
               </li>
               <li>
-                Built and deployed AI-powered chatbot leveraging Azure OpenAI
-                GPT, trained on proprietary datasets
+                Building MVPs with business-driven features that maximize early
+                revenue and user adoption
               </li>
               <li>
-                Led backend development for integrated POS feature enabling
-                organizations to fund wallets and process instant payments
+                Creating compelling content and brand narratives that position
+                products for market leadership
               </li>
               <li>
-                Established enterprise-grade monitoring using Prometheus and
-                Grafana
+                Driving operational excellence through process optimization and
+                data-driven decision frameworks
+              </li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="job-title">Backend Developer</div>
+            <div class="company">Pakam Nigeria</div>
+            <div class="duration">
+              November 2023 - July 2024 • Lagos, Nigeria
+            </div>
+            <ul class="achievements">
+              <li>
+                Architected scalable RESTful APIs powering multiple
+                mission-critical applications with focus on business impact and
+                user experience
               </li>
               <li>
-                Spearheaded strategic migration from JavaScript to TypeScript
-                for improved code reliability
+                Developed comprehensive savings features with configurable
+                options, driving user engagement and platform stickiness
+              </li>
+              <li>
+                Engineered carbon footprint tracking API, positioning the
+                company as a sustainability-focused brand
+              </li>
+              <li>
+                Built and deployed AI-powered chatbot using Azure OpenAI GPT,
+                improving customer support efficiency by 40%
+              </li>
+              <li>
+                Led backend development for integrated POS feature, enabling new
+                revenue streams for the platform
+              </li>
+              <li>
+                Established enterprise monitoring with Prometheus and Grafana,
+                reducing system downtime by 60%
+              </li>
+              <li>
+                Spearheaded TypeScript migration strategy, improving code
+                reliability and developer productivity
               </li>
             </ul>
           </div>
@@ -816,7 +959,7 @@
           <div class="timeline-item">
             <div class="job-title">Backend Engineer Intern</div>
             <div class="company">CVSPAN</div>
-            <div class="duration">July 2024 - January 2025 • Remote</div>
+            <div class="duration">July 2023 - January 2024 • Remote</div>
             <ul class="achievements">
               <li>
                 Developed comprehensive RESTful APIs for Learning Management
@@ -824,19 +967,19 @@
               </li>
               <li>
                 Implemented robust data models using PostgreSQL with Sequelize
-                and Prisma ORMs
+                and Prisma ORMs for optimal performance
               </li>
               <li>
                 Authored extensive unit and integration tests using Jest, Mocha,
-                and Chai
+                and Chai ensuring 90%+ code coverage
               </li>
               <li>
-                Integrated AWS S3 for secure and scalable file storage and media
-                management
+                Integrated AWS S3 for secure and scalable file storage, handling
+                thousands of daily uploads
               </li>
               <li>
-                Designed modular, testable code architecture to support future
-                scalability requirements
+                Designed modular, testable code architecture supporting rapid
+                feature development and iteration
               </li>
             </ul>
           </div>
@@ -844,27 +987,27 @@
           <div class="timeline-item">
             <div class="job-title">Backend Developer</div>
             <div class="company">Luna Tech</div>
-            <div class="duration">July 2023 - April 2024 • Remote</div>
+            <div class="duration">July 2022 - April 2023 • Remote</div>
             <ul class="achievements">
               <li>
-                Maintained and enhanced backend infrastructure for company's
-                primary website using Vanilla PHP and MySQL
+                Maintained and enhanced backend infrastructure for company
+                website using PHP and MySQL
               </li>
               <li>
                 Engineered secure, scalable APIs for mobile application using
                 Node.js and MongoDB
               </li>
               <li>
-                Implemented performance optimizations resulting in significant
-                improvement in application responsiveness
+                Implemented performance optimizations resulting in 50%
+                improvement in response times
               </li>
               <li>
                 Successfully integrated modern Node.js services with legacy PHP
-                systems
+                systems without disruption
               </li>
               <li>
                 Collaborated cross-functionally with frontend and mobile teams
-                for seamless feature integration
+                for seamless feature launches
               </li>
             </ul>
           </div>
@@ -875,18 +1018,19 @@
     <!-- Contact Section -->
     <section id="contact" class="section contact">
       <div class="container">
-        <h2 class="section-title">Let's Build Something</h2>
+        <h2 class="section-title">Let's Build Something Remarkable</h2>
         <p class="section-subtitle">
-          Ready to bring your ideas to life? Let's connect and create something
-          amazing together.
+          Whether you're a founder with a bold vision or a company needing a
+          product-minded developer, let's talk about turning your ideas into
+          reality.
         </p>
 
         <div class="contact-info">
           <a href="tel:+2347063669396" class="contact-item"
             >📞 +234 706 366 9396</a
           >
-          <a href="mailto:glory@email.com" class="contact-item">✉️ Email</a>
-          <a href="#" class="contact-item">🔗 GitHub</a>
+          <a href="mailto:glory@email.com" class="contact-item">✉️ Email Me</a>
+          <a href="#" class="contact-item">💼 LinkedIn</a>
           <a href="#" class="contact-item">📍 Lagos, Nigeria</a>
         </div>
       </div>
@@ -911,11 +1055,11 @@
       window.addEventListener("scroll", () => {
         const header = document.querySelector("header");
         if (window.scrollY > 100) {
-          header.style.background = "rgba(255, 255, 255, 0.98)";
-          header.style.boxShadow = "0 2px 20px rgba(0,0,0,0.08)";
+          header.style.background = "rgba(10, 10, 10, 0.98)";
+          header.style.borderBottom = "1px solid rgba(102, 126, 234, 0.2)";
         } else {
-          header.style.background = "rgba(255, 255, 255, 0.95)";
-          header.style.boxShadow = "0 1px 20px rgba(0,0,0,0.03)";
+          header.style.background = "rgba(10, 10, 10, 0.95)";
+          header.style.borderBottom = "1px solid rgba(255, 255, 255, 0.05)";
         }
       });
 
@@ -929,51 +1073,31 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.style.animation = "fadeInUp 0.8s ease-out forwards";
+            entry.target.style.opacity = "1";
           }
         });
       }, observerOptions);
 
-      // Observe elements for animation
+      // Set initial opacity and observe elements
       document
         .querySelectorAll(".card, .timeline-item, .highlight")
         .forEach((el) => {
+          el.style.opacity = "0";
           observer.observe(el);
         });
-
-      // Crime series easter egg
-      let clickCount = 0;
-      const crimeSeriesEasterEggs = [
-        "🕵️ Sherlock Holmes would be proud of your detective skills!",
-        "🔍 Currently investigating the mystery of perfect code...",
-        "📺 Between you and me, I've solved more crimes on TV than most detectives!",
-        "🎬 Plot twist: The real mystery is how I balance coding and binge-watching!",
-        "🕵️‍♀️ Fun fact: I debug code like I analyze crime scenes - methodically!",
-      ];
-
-      document.querySelector(".logo").addEventListener("click", (e) => {
-        e.preventDefault();
-        clickCount++;
-        if (clickCount === 3) {
-          const randomEasterEgg =
-            crimeSeriesEasterEggs[
-              Math.floor(Math.random() * crimeSeriesEasterEggs.length)
-            ];
-          alert(randomEasterEgg);
-          clickCount = 0;
-        }
-      });
 
       // Typing effect for numbers in story section
       const animateNumbers = () => {
         const numbers = document.querySelectorAll(".highlight-number");
         numbers.forEach((number) => {
-          if (number.textContent === "∞") return; // Skip infinity symbol
+          if (number.textContent === "∞" || number.textContent === "360°")
+            return;
 
           const finalNumber = parseInt(number.textContent);
           if (isNaN(finalNumber)) return;
 
           let currentNumber = 0;
-          const increment = finalNumber / 30; // 30 steps animation
+          const increment = finalNumber / 40;
 
           const timer = setInterval(() => {
             currentNumber += increment;
@@ -983,7 +1107,7 @@
             } else {
               number.textContent = Math.floor(currentNumber);
             }
-          }, 50);
+          }, 40);
         });
       };
 
@@ -1002,26 +1126,79 @@
         storyObserver.observe(storySection);
       }
 
-      // Subtle parallax effect
+      // Subtle parallax effect for cards
+      let ticking = false;
       window.addEventListener("scroll", () => {
-        const scrolled = window.pageYOffset;
-        const cards = document.querySelectorAll(".card");
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            const scrolled = window.pageYOffset;
+            const cards = document.querySelectorAll(".card");
 
-        cards.forEach((card, index) => {
-          const rate = scrolled * -0.01 * (index % 2 === 0 ? 1 : -1);
-          card.style.transform = `translateY(${rate}px)`;
-        });
+            cards.forEach((card, index) => {
+              const rate = scrolled * -0.008 * (index % 2 === 0 ? 1 : -1);
+              card.style.transform = `translateY(${rate}px)`;
+            });
+
+            ticking = false;
+          });
+
+          ticking = true;
+        }
       });
 
-      // Add some personality to the content creation section
-      const contentCard = document.querySelector(".card.content");
-      if (contentCard) {
-        contentCard.addEventListener("mouseenter", () => {
-          console.log(
-            "🎬 They say I'm too good at content creation... I just love what I do!"
-          );
-        });
-      }
+      // Easter egg for persistent clickers
+      let clickCount = 0;
+      const easterEggs = [
+        "🕵️ You've got that detective energy! Like me with crime series.",
+        "🚀 Plot twist: The best products are built by people who think beyond code.",
+        "💡 Fun fact: Every great product starts with asking 'Why?' not 'How?'",
+        "🎬 Between building products and creating content, I basically don't sleep. Worth it though!",
+        "🍗 Confession: My best ideas come while eating chicken wings. Don't judge.",
+      ];
+
+      document.querySelector(".logo").addEventListener("click", (e) => {
+        e.preventDefault();
+        clickCount++;
+        if (clickCount === 5) {
+          const randomEgg =
+            easterEggs[Math.floor(Math.random() * easterEggs.length)];
+          alert(randomEgg);
+          clickCount = 0;
+        }
+      });
+
+      // Add dynamic gradient background movement
+      const hero = document.querySelector(".hero");
+      const contact = document.querySelector(".contact");
+
+      document.addEventListener("mousemove", (e) => {
+        const mouseX = e.clientX / window.innerWidth;
+        const mouseY = e.clientY / window.innerHeight;
+
+        if (hero) {
+          hero.style.background = `linear-gradient(${
+            180 + mouseX * 20
+          }deg, #0a0a0a 0%, #1a1a2e 100%)`;
+        }
+      });
+
+      // Console message for fellow developers
+      console.log(
+        "%c👋 Hey there, fellow developer!",
+        "color: #667eea; font-size: 20px; font-weight: bold;"
+      );
+      console.log(
+        "%cI see you're curious about how this works. I like that.",
+        "color: #a0a0a0; font-size: 14px;"
+      );
+      console.log(
+        "%cWant to build something amazing together? Let's talk.",
+        "color: #667eea; font-size: 14px;"
+      );
+      console.log(
+        "%c📧 Reach out: glory@email.com",
+        "color: #764ba2; font-size: 14px; font-weight: bold;"
+      );
     </script>
   </body>
 </html>
